@@ -5,6 +5,7 @@ import { Application } from '@nativescript/core'
 @Component({
   selector: 'Browse',
   templateUrl: './browse.component.html',
+  standalone: false,
 })
 export class BrowseComponent implements OnInit {
   constructor() {

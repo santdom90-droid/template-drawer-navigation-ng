@@ -1,0 +1,16 @@
+diff --git a/node_modules/nativescript-ui-sidedrawer/common.js b/node_modules/nativescript-ui-sidedrawer/common.js
+index f60e321..1992583 100644
+--- a/node_modules/nativescript-ui-sidedrawer/common.js
++++ b/node_modules/nativescript-ui-sidedrawer/common.js
+@@ -95,6 +95,11 @@ let RadSideDrawer = RadSideDrawer_1 = class RadSideDrawer extends ContainerView
+     get _isRootView() {
+         return this.page ? false : true;
+     }
++    set _isRootView(value) {
++        // no-op: value is derived from `this.page`.
++        // @nativescript/core >= 9 assigns `this._isRootView = false` in the
++        // ViewBase constructor, which throws without this setter.
++    }
+     toggleDrawerState() {
+         if (this.getIsOpen()) {
+             this.closeDrawer();

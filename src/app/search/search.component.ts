@@ -5,6 +5,7 @@ import { Application } from '@nativescript/core'
 @Component({
   selector: 'Search',
   templateUrl: './search.component.html',
+  standalone: false,
 })
 export class SearchComponent implements OnInit {
   constructor() {
