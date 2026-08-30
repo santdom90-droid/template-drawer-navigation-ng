@@ -16,12 +16,23 @@ pero con los ajustes necesarios para que **compile y arranque** con Angular 22 y
 
 ## Requisitos
 
+**Antes que nada** hay que instalar todo el entorno de NativeScript siguiendo la
+guía oficial de tu sistema operativo:
+
+- Windows: <https://docs.nativescript.org/setup/windows>
+- macOS: <https://docs.nativescript.org/setup/macos>
+
+Eso deja listos Node.js, la NativeScript CLI (`ns` / `tns`), los SDK de Android
+(y Xcode en macOS para iOS) y un emulador o dispositivo.
+
+Resumen de lo que necesitas:
+
 - Node.js 18 o superior.
 - NativeScript CLI: `npm i -g nativescript`.
 - Para Android: Android Studio + un emulador o dispositivo con depuración USB.
 - Para iOS: Xcode (solo en macOS).
 
-Verifica tu entorno con:
+Verifica que todo esté bien con:
 
 ```shell
 ns doctor
