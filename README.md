@@ -45,8 +45,11 @@ La plantilla está publicada en npm como
 Ejecuta:
 
 ```shell
-ns create mi-app --template @angelmartz/template-drawer-navigation-ng
+ns create my-drawer-ng --template @angelmartz/template-drawer-navigation-ng
 ```
+
+`my-drawer-ng` es el nombre de la app; cámbialo por el que quieras (se usa para
+la carpeta del proyecto y el `name` del `package.json`).
 
 Esto crea una app NativeScript nueva usando la última versión publicada de la
 plantilla. El `npm install` que corre `ns create` aplica automáticamente el
@@ -61,8 +64,10 @@ y apunta a la carpeta local:
 
 ```shell
 git clone https://github.com/angelmartz/template-drawer-navigation-ng.git
-ns create mi-app --template ./template-drawer-navigation-ng
+ns create my-drawer-ng --template ./template-drawer-navigation-ng
 ```
+
+(igual que antes, `my-drawer-ng` es el nombre de la app y lo puedes cambiar).
 
 ## Ejecutar este repositorio directamente
 
