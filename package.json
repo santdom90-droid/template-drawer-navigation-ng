@@ -1,22 +1,36 @@
 {
-  "name": "my-drawer-ng",
+  "name": "@angelmartz/template-drawer-navigation-ng",
   "main": "src/main.ts",
   "version": "9.1.0",
-  "private": true,
   "displayName": "Navigation Drawer (corregida)",
   "templateType": "App template",
   "description": "Plantilla NativeScript + Angular con navegación por drawer, corregida para Angular 22 y @nativescript/core 9",
+  "author": "Angel Martínez",
   "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/angelmartz/template-drawer-navigation-ng"
   },
+  "homepage": "https://github.com/angelmartz/template-drawer-navigation-ng",
   "keywords": [
     "nativescript",
     "angular",
     "template",
     "drawer",
     "navigation"
+  ],
+  "files": [
+    "App_Resources",
+    "patches",
+    "src",
+    ".editorconfig",
+    "nativescript.config.ts",
+    "references.d.ts",
+    "tsconfig.json",
+    "webpack.config.js"
   ],
   "scripts": {
     "postinstall": "patch-package"

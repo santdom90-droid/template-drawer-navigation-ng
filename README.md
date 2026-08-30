@@ -29,31 +29,29 @@ ns doctor
 
 ## Crear una app desde esta plantilla
 
-Ejecuta el siguiente comando para crear una app nueva a partir de esta plantilla
-(usa el código de la rama `main` de este repositorio):
+La plantilla está publicada en npm como
+[`@angelmartz/template-drawer-navigation-ng`](https://www.npmjs.com/package/@angelmartz/template-drawer-navigation-ng).
+Ejecuta:
 
 ```shell
-ns create mi-app --template github:angelmartz/template-drawer-navigation-ng
+ns create mi-app --template @angelmartz/template-drawer-navigation-ng
 ```
 
-> Requiere que el repositorio tenga una etiqueta (tag) `9.x`. La CLI de
-> NativeScript resuelve la plantilla como `...@^9.0.0`, así que necesita un tag
-> semver compatible (por ejemplo `v9.1.0`). Cada release de la plantilla debe ir
-> acompañado de su tag.
+Esto crea una app NativeScript nueva usando la última versión publicada de la
+plantilla. El `npm install` que corre `ns create` aplica automáticamente el
+parche de `nativescript-ui-sidedrawer` (script `postinstall`), así que la app
+queda lista para compilar.
 
-También puedes apuntar a la URL git completa o a un tarball local:
+### Alternativa: sin npm, desde el código fuente
+
+`ns create` **no** acepta una URL de git directamente (la CLI le añade
+`@^9.0.0` y rompe el spec). Si no quieres usar el paquete de npm, clona el repo
+y apunta a la carpeta local:
 
 ```shell
-ns create mi-app --template git+https://github.com/angelmartz/template-drawer-navigation-ng.git#v9.1.0
-
-# o, tras clonar el repo:
-npm pack ./template-drawer-navigation-ng
-ns create mi-app --template ./template-drawer-navigation-ng-9.1.0.tgz
+git clone https://github.com/angelmartz/template-drawer-navigation-ng.git
+ns create mi-app --template ./template-drawer-navigation-ng
 ```
-
-El `npm install` que corre `ns create` aplica automáticamente el parche de
-`nativescript-ui-sidedrawer` (script `postinstall`), así que la app queda lista
-para compilar.
 
 ## Ejecutar este repositorio directamente
 
@@ -128,6 +126,23 @@ automáticamente en cada `npm install` mediante
 La plantilla usa SASS y las clases del tema core de NativeScript. Consulta la
 [documentación de `@nativescript/theme`](https://github.com/NativeScript/theme)
 para personalizarlo.
+
+## Publicar una nueva versión (mantenimiento)
+
+```shell
+# 1. subir la versión en package.json (respeta semver, mantén el major en 9)
+npm version patch      # o minor / major
+
+# 2. publicar el paquete scoped como público
+npm publish --access public
+
+# 3. subir el commit y el tag que crea `npm version`
+git push origin main --tags
+```
+
+Solo se publican los archivos listados en el campo `files` de `package.json`
+(`src`, `App_Resources`, `patches`, config y `tsconfig.json`). El `.gitignore`,
+`node_modules`, `platforms` y `hooks` nunca se publican.
 
 ## Licencia
 
