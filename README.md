@@ -27,10 +27,41 @@ Verifica tu entorno con:
 ns doctor
 ```
 
-## Cómo ejecutar
+## Crear una app desde esta plantilla
+
+Ejecuta el siguiente comando para crear una app nueva a partir de esta plantilla
+(usa el código de la rama `main` de este repositorio):
 
 ```shell
-# instalar dependencias (aplica también los parches, ver más abajo)
+ns create mi-app --template github:angelmartz/template-drawer-navigation-ng
+```
+
+> Requiere que el repositorio tenga una etiqueta (tag) `9.x`. La CLI de
+> NativeScript resuelve la plantilla como `...@^9.0.0`, así que necesita un tag
+> semver compatible (por ejemplo `v9.1.0`). Cada release de la plantilla debe ir
+> acompañado de su tag.
+
+También puedes apuntar a la URL git completa o a un tarball local:
+
+```shell
+ns create mi-app --template git+https://github.com/angelmartz/template-drawer-navigation-ng.git#v9.1.0
+
+# o, tras clonar el repo:
+npm pack ./template-drawer-navigation-ng
+ns create mi-app --template ./template-drawer-navigation-ng-9.1.0.tgz
+```
+
+El `npm install` que corre `ns create` aplica automáticamente el parche de
+`nativescript-ui-sidedrawer` (script `postinstall`), así que la app queda lista
+para compilar.
+
+## Ejecutar este repositorio directamente
+
+```shell
+git clone https://github.com/angelmartz/template-drawer-navigation-ng.git
+cd template-drawer-navigation-ng
+
+# instalar dependencias (aplica también los parches)
 npm install
 
 # Android
