@@ -5,6 +5,12 @@ import { NativeScriptRouterModule } from '@nativescript/angular'
 const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
   {
+    path: 'noticias',
+    loadChildren: () =>
+      import('~/app/noticias/noticias.module').then((m) => m.NoticiasModule),
+  },
+  
+  {
     path: 'home',
     loadChildren: () => import('~/app/home/home.module').then((m) => m.HomeModule),
   },
