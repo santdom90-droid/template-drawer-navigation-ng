@@ -1,0 +1,19 @@
+<ActionBar>
+    <NavigationButton visibility="collapsed"></NavigationButton>
+    <ActionItem icon="font://&#xf0c9;" class="fas" (tap)="onDrawerButtonTap()" ios.position="left"></ActionItem>
+    <Label text="Noticias"></Label>
+</ActionBar>
+
+<StackLayout class="p-20">
+    <!-- Punto 9: Imagen desde App_Resources -->
+    <Image src="res://mi_icono" width="60" height="60" class="m-b-10"></Image>
+
+    <Label [text]="mensajePlataforma" class="titulo-plataforma m-b-15"></Label>
+
+    <!-- Punto 7: Listado con *ngFor -->
+    <StackLayout *ngFor="let item of noticias" class="p-10 m-b-5">
+        <Label [text]="item" textWrap="true"></Label>
+    </StackLayout>
+
+    <Button text="Ver Detalle" [nsRouterLink]="['detalle']" class="-primary m-t-15"></Button>
+</StackLayout>
