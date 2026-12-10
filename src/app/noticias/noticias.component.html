@@ -1,19 +1,34 @@
 <ActionBar>
     <NavigationButton visibility="collapsed"></NavigationButton>
     <ActionItem icon="font://&#xf0c9;" class="fas" (tap)="onDrawerButtonTap()" ios.position="left"></ActionItem>
-    <Label text="Noticias"></Label>
+    <Label text="Búsqueda de Noticias"></Label>
 </ActionBar>
 
-<StackLayout class="p-20">
-    <!-- Punto 9: Imagen desde App_Resources -->
-    <Image src="res://mi_icono" width="60" height="60" class="m-b-10"></Image>
+<GridLayout rows="auto, auto, *" class="p-15">
+    <!-- Fila 0: Ícono con gesto (doubleTap/longPress) y animación (Puntos 8 y 9) -->
+    <FlexboxLayout row="0" justifyContent="space-between" alignItems="center" class="m-b-10">
+        <Label [text]="mensajePlataforma" class="titulo-plataforma"></Label>
+        <Image src="res://mi_icono" width="45" height="45" (doubleTap)="onGestoAnimado($event)" (longPress)="onGestoAnimado($event)"></Image>
+    </FlexboxLayout>
 
-    <Label [text]="mensajePlataforma" class="titulo-plataforma m-b-15"></Label>
-
-    <!-- Punto 7: Listado con *ngFor -->
-    <StackLayout *ngFor="let item of noticias" class="p-10 m-b-5">
-        <Label [text]="item" textWrap="true"></Label>
+    <!-- Fila 1: Formulario con [(ngModel)] y directiva personalizada (Puntos 6 y 7) -->
+    <StackLayout row="1" class="m-b-10">
+        <TextField hint="Buscar noticia (mín. 3 letras)..." [(ngModel)]="textoBusqueda" #busqueda="ngModel" [nsLongitudMinima]="3" class="input -border p-10"></TextField>
+        <Label *ngIf="busqueda.errors?.longitudMinima" text="Escribe al menos 3 caracteres para filtrar." class="text-danger m-t-5"></Label>
     </StackLayout>
 
-    <Button text="Ver Detalle" [nsRouterLink]="['detalle']" class="-primary m-t-15"></Button>
-</StackLayout>
+    <!-- Fila 2: Pull to refresh envolviendo ListView con FlexboxLayout (Puntos 1, 2, 3 y 4) -->
+    <PullToRefresh row="2" (refresh)="onPullToRefresh($event)">
+        <ListView [items]="noticiasFiltradas" class="list-group">
+            <ng-template let-item="item">
+                <FlexboxLayout justifyContent="space-between" alignItems="center" class="p-15">
+                    <StackLayout (tap)="irADetalle(item)" flexGrow="1">
+                        <Label [text]="item.titulo" class="font-weight-bold" textWrap="true"></Label>
+                        <Label [text]="'Categoría: ' + item.categoria" class="text-muted"></Label>
+                    </StackLayout>
+                    <Button text="Categoría" (tap)="cambiarCategoria(item)" class="-outline"></Button>
+                </FlexboxLayout>
+            </ng-template>
+        </ListView>
+    </PullToRefresh>
+</GridLayout>
