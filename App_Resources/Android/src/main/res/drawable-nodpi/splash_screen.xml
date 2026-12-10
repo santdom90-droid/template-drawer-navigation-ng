@@ -1,8 +1,13 @@
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="fill">
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://android.com" android:gravity="fill">
+    <!-- Fondo personalizado para el Splash Screen -->
     <item>
-        <bitmap android:gravity="fill" android:src="@drawable/background" />
+        <color android:color="#1E293B" />
     </item>
+    <!-- Ícono personalizado centrado -->
     <item>
-        <bitmap android:gravity="center" android:src="@drawable/logo" />
+        <bitmap
+            android:gravity="center"
+            android:src="@drawable/mi_icono" />
     </item>
 </layer-list>
